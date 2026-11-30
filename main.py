@@ -35,7 +35,9 @@ def find_problems(text):
 
     Returns a list of short reasons; empty means the line passes.
     The gate: UTF-8 text of 1 to 140 characters, not only
-    whitespace, on a single line.
+    whitespace, on a single line, with no leading or trailing
+    spaces (a stray space would show up as a broken-looking
+    line when the judge displays it).
     """
     problems = []
     if not isinstance(text, str):
@@ -44,6 +46,8 @@ def find_problems(text):
         problems.append("entry is empty")
     if text and not text.strip():
         problems.append("entry is only whitespace")
+    if text != text.strip():
+        problems.append("entry has leading or trailing whitespace")
     if "\n" in text or "\r" in text:
         problems.append("entry spans more than one line")
     if len(text) > LIMIT_CHARS:
